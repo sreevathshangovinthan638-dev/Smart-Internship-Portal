@@ -1,5 +1,7 @@
 # Internship desk
 
+[GitHub Pages](https://sreevathshangovinthan638-dev.github.io/Smart-Internship-Portal/) · React frontend with a Render API. Pages publishes on pushes to main.
+
 [Live demo](https://sv638-internship.vercel.app) · [GitHub](https://github.com/sreevathshangovinthan638-dev/Smart-Internship-Portal) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start. [Verification](PROJECT_STATUS.md)
 
 Publish and approve roles, match resume skills and track hiring decisions.

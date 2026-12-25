@@ -1,5 +1,7 @@
 # Internship desk hosting
 
+[GitHub Pages](https://sreevathshangovinthan638-dev.github.io/Smart-Internship-Portal/) · React frontend with a Render API. Pages publishes on pushes to main.
+
 [Live demo](https://sv638-internship.vercel.app) · [GitHub](https://github.com/sreevathshangovinthan638-dev/Smart-Internship-Portal) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start.
 
 Vercel Hobby serves the compiled frontend. Render Free runs Django at https://sv638-internship.onrender.com/api. Render Free PostgreSQL with isolated roles and databases on a shared instance. Scheduled expiry 24 January 2027 at 20:45 IST. Migrate before expiry or recreate and reseed on a free service. For Render use app as the Docker root and /healthz for readiness.
