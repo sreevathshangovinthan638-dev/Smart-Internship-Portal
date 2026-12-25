@@ -3,12 +3,13 @@ from .models import *
 from .documents import extract
 from django.shortcuts import get_object_or_404 as get
 from collections import Counter
+from django.contrib.auth.models import Permission
 
 
 def skills(s):
     return {
         k
-        for k in "python java javascript react django sql html css pandas excel marketing design figma linux git aws statistics typescript".split()
+        for k in "python java javascript react django sql html css pandas excel marketing design figma linux git aws statistics typescript postgresql mongodb mysql docker kubernetes flask fastapi pytorch tensorflow numpy tableau powerbi angular kotlin swift rust cybersecurity selenium".split()
         if re.search(r"\b" + k + r"\b", s.lower())
     }
 
@@ -41,8 +42,18 @@ def workspace(u, r, d, a):
             location=d["location"][:100],
             stipend=d["stipend"],
         )
+    elif a == "verify" and u.is_staff:
+        employer = get(User, pk=d["id"], groups__name="company", is_active=True)
+        employer.user_permissions.add(
+            Permission.objects.get(
+                content_type__app_label="core", codename="add_internship"
+            )
+        )
     elif a == "approve" and u.is_staff:
-        jobs.filter(pk=d["id"]).update(approved=True)
+        job = get(jobs, pk=d["id"])
+        require(job.company.has_perm("core.add_internship"), "Verify employer first")
+        job.approved = True
+        job.save()
     elif a == "apply" and p:
         require(p.resume, "Upload your resume first")
         Application.objects.create(
@@ -64,6 +75,8 @@ def workspace(u, r, d, a):
                 id=j.pk,
                 title=j.title,
                 company=j.company.username,
+                employer=j.company_id,
+                verified=j.company.has_perm("core.add_internship"),
                 location=j.location,
                 description=j.description,
                 stipend=j.stipend,

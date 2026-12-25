@@ -24,11 +24,18 @@ class Flow(APITestCase):
             "profile", file=SimpleUploadedFile("cv.txt", b"Java React"), skills="React"
         )
         self.assertEqual(post("apply", id=j.pk).status_code, 404)
+        self.assertEqual(post("verify", id=company.pk).status_code, 403)
         as_role("admin")
+        self.assertEqual(post("approve", id=j.pk).status_code, 400)
+        self.assertEqual(post("verify", id=company.pk).status_code, 200)
         post("approve", id=j.pk)
         self.client.force_authenticate(student)
+        dashboard = self.client.get("/api/work").data
+        self.assertEqual(dashboard["jobs"][0]["match"], 100)
+        self.assertIn("react", dashboard["skills"])
         self.assertEqual(post("apply", id=j.pk).status_code, 200)
         self.assertEqual(post("apply", id=j.pk).status_code, 400)
         self.client.force_authenticate(company)
         post("review", id=Application.objects.get().pk, status="accepted")
         self.assertEqual(Application.objects.get().status, "accepted")
+        self.assertEqual(self.client.get("/api/work").data["summary"]["accepted"], 1)

@@ -221,9 +221,23 @@ function Panel({ x, send }) {
               <h2>{j.title}</h2>
               <p>{j.description}</p>
               {!j.approved && <p>Awaiting approval</p>}
-              {x.role === "admin" && !j.approved && (
-                <button onClick={() => send("approve", j)}>Approve</button>
-              )}
+              {x.role === "admin" &&
+                !j.approved &&
+                (j.verified ? (
+                  <button onClick={() => send("approve", j)}>
+                    Approve listing
+                  </button>
+                ) : (
+                  <button
+                    onClick={() =>
+                      confirm(
+                        "Have you independently checked this employer’s identity?",
+                      ) && send("verify", { id: j.employer })
+                    }
+                  >
+                    Confirm employer check
+                  </button>
+                ))}
               {x.role === "student" && (
                 <>
                   <p>

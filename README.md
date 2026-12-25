@@ -53,3 +53,7 @@ flowchart TD
 Skills are dictionary matches. Scores divide shared skills by recognized listing skills and use zero if none were recognized. A PDF or UTF-8 text file is limited to 4 MB, 80 PDF pages and 80,000 characters. Use made-up resumes for testing. Each application stores a snapshot of extracted text. Company accounts see only applications for their own listings.
 
 See [project status](PROJECT_STATUS.md) for verification boundaries and remaining work.
+
+## Follow-up verification
+
+Staff confirm an independent identity check before approving a new employer listing. The application stores this decision as core.add_internship permission. It does not query an external registry. Tests cover rejected self-verification, the approval gate, skill overlap and accepted application counts. Edge filtered student listings by text and location.
