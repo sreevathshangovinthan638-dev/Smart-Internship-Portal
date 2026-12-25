@@ -1,5 +1,7 @@
 # Internship desk
 
+[Live demo](https://sv638-internship.vercel.app) · [GitHub](https://github.com/sreevathshangovinthan638-dev/Smart-Internship-Portal) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start. [Verification](PROJECT_STATUS.md)
+
 Publish and approve roles, match resume skills and track hiring decisions.
 
 ![Verified local screen](app/preview.png)

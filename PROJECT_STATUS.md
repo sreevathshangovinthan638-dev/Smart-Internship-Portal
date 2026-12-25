@@ -1,6 +1,8 @@
-# Internship desk · local validation
+# Internship desk · verification
 
-**In progress.** [GitHub](https://github.com/sreevathshangovinthan638-dev/Smart-Internship-Portal) · Local execution only · Hosted deployment pending.
+[Live demo](https://sv638-internship.vercel.app) · [GitHub](https://github.com/sreevathshangovinthan638-dev/Smart-Internship-Portal) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start.
+
+Remote job filter, fictional CV upload and application submission. JWT login, anonymous rejection and CORS passed. [Hosting guide](DEPLOYMENT.md)
 
 Recovered listing and application models from the local internship backend archive. Replaced manual password storage with Django authentication.
 
@@ -22,6 +24,3 @@ Created a multi-role recruitment workflow with resume text extraction, skill ove
 
 Staff confirm an independent identity check before approving a new employer listing. The application stores this decision as core.add_internship permission. It does not query an external registry. Tests cover rejected self-verification, the approval gate, skill overlap and accepted application counts. Edge filtered student listings by text and location.
 
-## Deployment preparation
-
-[Hosting guide](DEPLOYMENT.md) · Local 390 px browser workflow passed. Cloud verification is tracked separately.
