@@ -9,7 +9,7 @@
 
 Company → Listing → Approval → Application → Decision
 
-[![Open the demo from the local preview](app/preview.png)](https://sreevathshangovinthan638-dev.github.io/Smart-Internship-Portal/)
+[![Open the demo from the local preview](docs/desktop.png)](https://sreevathshangovinthan638-dev.github.io/Smart-Internship-Portal/)
 
 <details>
 <summary>Try the workflow</summary>
@@ -20,6 +20,6 @@ Use fictional data only.
 
 </details>
 
-[Mobile preview](app/mobile.png) · [Test scope](PROJECT_STATUS.md) · [Deployment](DEPLOYMENT.md) · [Rebuild from scratch](MASTER_IMPLEMENTATION.md)
+[Mobile preview](docs/mobile.png) · [Test scope](PROJECT_STATUS.md) · [Deployment](DEPLOYMENT.md) · [Rebuild from scratch](MASTER_IMPLEMENTATION.md)
 
 [Explore all eight projects](PROJECT_DIRECTORY.md)
